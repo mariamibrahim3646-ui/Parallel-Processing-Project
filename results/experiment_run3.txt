@@ -1,0 +1,79 @@
+=== Parallel pathfinding experiment ===
+Grid: 300 x 300, walls: 25%, seed: 42, repeats per measurement: 5
+Available processors: 4
+
+--- Small workload: BFS on 20 x 20 grid (4 directions) ---
+| Requests | Execution Mode | Threads |  Time (ms) | Throughput (req/s) | Speedup | Results match |
+|----------|----------------|---------|------------|--------------------|---------|---------------|
+|       10 | Sequential     |       1 |       0.14 |            70999.1 |    1.00 | -             |
+|       10 | Parallel       |       2 |       1.51 |             6635.3 |    0.09 | YES           |
+|       10 | Parallel       |       4 |       0.97 |            10347.3 |    0.15 | YES           |
+|       10 | Parallel       |       8 |       1.80 |             5549.2 |    0.08 | YES           |
+|          (10 requests: 10 paths found, 0 unreachable, 10 found paths passed the validator)
+|       50 | Sequential     |       1 |       1.81 |            27624.3 |    1.00 | -             |
+|       50 | Parallel       |       2 |       2.98 |            16758.2 |    0.61 | YES           |
+|       50 | Parallel       |       4 |       2.34 |            21400.2 |    0.77 | YES           |
+|       50 | Parallel       |       8 |       1.91 |            26233.4 |    0.95 | YES           |
+|          (50 requests: 47 paths found, 3 unreachable, 47 found paths passed the validator)
+|      100 | Sequential     |       1 |       2.05 |            48699.8 |    1.00 | -             |
+|      100 | Parallel       |       2 |       2.43 |            41232.6 |    0.85 | YES           |
+|      100 | Parallel       |       4 |       1.69 |            59288.5 |    1.22 | YES           |
+|      100 | Parallel       |       8 |       2.06 |            48455.1 |    0.99 | YES           |
+|          (100 requests: 96 paths found, 4 unreachable, 96 found paths passed the validator)
+
+--- BFS on unweighted grid (4 directions) ---
+| Requests | Execution Mode | Threads |  Time (ms) | Throughput (req/s) | Speedup | Results match |
+|----------|----------------|---------|------------|--------------------|---------|---------------|
+|       10 | Sequential     |       1 |      76.40 |              130.9 |    1.00 | -             |
+|       10 | Parallel       |       2 |      42.09 |              237.6 |    1.82 | YES           |
+|       10 | Parallel       |       4 |      31.41 |              318.4 |    2.43 | YES           |
+|       10 | Parallel       |       8 |      32.99 |              303.1 |    2.32 | YES           |
+|          (10 requests: 10 paths found, 0 unreachable, 10 found paths passed the validator)
+|       50 | Sequential     |       1 |     329.44 |              151.8 |    1.00 | -             |
+|       50 | Parallel       |       2 |     195.41 |              255.9 |    1.69 | YES           |
+|       50 | Parallel       |       4 |      93.78 |              533.2 |    3.51 | YES           |
+|       50 | Parallel       |       8 |     115.53 |              432.8 |    2.85 | YES           |
+|          (50 requests: 48 paths found, 2 unreachable, 48 found paths passed the validator)
+|      100 | Sequential     |       1 |     462.25 |              216.3 |    1.00 | -             |
+|      100 | Parallel       |       2 |     278.23 |              359.4 |    1.66 | YES           |
+|      100 | Parallel       |       4 |     162.65 |              614.8 |    2.84 | YES           |
+|      100 | Parallel       |       8 |     200.16 |              499.6 |    2.31 | YES           |
+|          (100 requests: 98 paths found, 2 unreachable, 98 found paths passed the validator)
+
+--- Dijkstra on weighted grid (4 directions) ---
+| Requests | Execution Mode | Threads |  Time (ms) | Throughput (req/s) | Speedup | Results match |
+|----------|----------------|---------|------------|--------------------|---------|---------------|
+|       10 | Sequential     |       1 |     115.24 |               86.8 |    1.00 | -             |
+|       10 | Parallel       |       2 |      66.91 |              149.5 |    1.72 | YES           |
+|       10 | Parallel       |       4 |      42.19 |              237.0 |    2.73 | YES           |
+|       10 | Parallel       |       8 |      42.76 |              233.9 |    2.70 | YES           |
+|          (10 requests: 10 paths found, 0 unreachable, 10 found paths passed the validator)
+|       50 | Sequential     |       1 |     780.80 |               64.0 |    1.00 | -             |
+|       50 | Parallel       |       2 |     391.10 |              127.8 |    2.00 | YES           |
+|       50 | Parallel       |       4 |     185.84 |              269.0 |    4.20 | YES           |
+|       50 | Parallel       |       8 |     225.24 |              222.0 |    3.47 | YES           |
+|          (50 requests: 49 paths found, 1 unreachable, 49 found paths passed the validator)
+|      100 | Sequential     |       1 |    1115.30 |               89.7 |    1.00 | -             |
+|      100 | Parallel       |       2 |     512.24 |              195.2 |    2.18 | YES           |
+|      100 | Parallel       |       4 |     263.18 |              380.0 |    4.24 | YES           |
+|      100 | Parallel       |       8 |     321.12 |              311.4 |    3.47 | YES           |
+|          (100 requests: 98 paths found, 2 unreachable, 98 found paths passed the validator)
+
+--- Dijkstra on weighted grid (8 directions) ---
+| Requests | Execution Mode | Threads |  Time (ms) | Throughput (req/s) | Speedup | Results match |
+|----------|----------------|---------|------------|--------------------|---------|---------------|
+|       10 | Sequential     |       1 |     153.19 |               65.3 |    1.00 | -             |
+|       10 | Parallel       |       2 |      87.36 |              114.5 |    1.75 | YES           |
+|       10 | Parallel       |       4 |      57.38 |              174.3 |    2.67 | YES           |
+|       10 | Parallel       |       8 |      48.98 |              204.2 |    3.13 | YES           |
+|          (10 requests: 10 paths found, 0 unreachable, 10 found paths passed the validator)
+|       50 | Sequential     |       1 |    1019.69 |               49.0 |    1.00 | -             |
+|       50 | Parallel       |       2 |     492.59 |              101.5 |    2.07 | YES           |
+|       50 | Parallel       |       4 |     281.97 |              177.3 |    3.62 | YES           |
+|       50 | Parallel       |       8 |     335.14 |              149.2 |    3.04 | YES           |
+|          (50 requests: 49 paths found, 1 unreachable, 49 found paths passed the validator)
+|      100 | Sequential     |       1 |    1449.05 |               69.0 |    1.00 | -             |
+|      100 | Parallel       |       2 |     657.75 |              152.0 |    2.20 | YES           |
+|      100 | Parallel       |       4 |     364.26 |              274.5 |    3.98 | YES           |
+|      100 | Parallel       |       8 |     405.45 |              246.6 |    3.57 | YES           |
+|          (100 requests: 98 paths found, 2 unreachable, 98 found paths passed the validator)

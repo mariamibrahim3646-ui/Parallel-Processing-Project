@@ -1,0 +1,9 @@
+BFS 4-dir: BFS (4 directions): path found - 44 moves, total cost 86.0, time 1.45 ms  (BFS ignores weights)
+Dijkstra 4-dir: Dijkstra (4 directions): path found - 48 moves, total cost 66.0, time 1.88 ms
+Dijkstra 8-dir: Dijkstra (8 directions): path found - 36 moves, total cost 55.2, time 1.19 ms
+BFS 8-dir: BFS (8 directions): path found - 33 moves, total cost 83.0, time 0.65 ms  (BFS ignores weights)
+After moving start/goal (BFS 8-dir): BFS (8 directions): path found - 26 moves, total cost 61.2, time 0.39 ms  (BFS ignores weights)
+Goal surrounded by walls: BFS (8 directions): no path from (5,3) to (14,25)
+Empty map BFS 4-dir: BFS (4 directions): path found - 31 moves, total cost 31.0, time 0.32 ms
+Random unweighted map: BFS (4 directions): path found - 41 moves, total cost 41.0, time 0.23 ms
+Clear Path: Path cleared.
